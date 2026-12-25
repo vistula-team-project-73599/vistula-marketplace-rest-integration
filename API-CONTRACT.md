@@ -2,7 +2,9 @@
 
 **Teams:** 73599 (Damilare Oyefara) and 74169 (Sylvain Mwanangu)
 
-Both applications implement the endpoints below in exactly this format. Each backend then calls the
+Both applications implement the endpoints below in exactly this format. It matches the partner's
+[docs/API-CONTRACT.md](https://github.com/vistula-team-project-74169/marketplace-rest-integration/blob/main/docs/API-CONTRACT.md)
+(same endpoint, same field names; there `category` may also be `null`, which this app shows as "Other"). Each backend then calls the
 **other** application's `GET /api/products` to show its products as "External supplier products".
 The two apps may use different technologies; only this contract must match.
 
@@ -84,10 +86,10 @@ When an app calls its partner's `GET /api/products`:
 
 | Student | Application | API base URL | Repository |
 |---|---|---|---|
-| 73599 | Vistula Marketplace 73599 | `https://<fill-in>.onrender.com` | `https://github.com/vistula-team-project-73599/<fill-in>` |
-| 74169 | `<fill-in>` | `https://<fill-in>` | `https://github.com/vistula-team-project-74169/<fill-in>` |
+| 73599 | Vistula Marketplace 73599 | `https://vistula-marketplace-73599.onrender.com` | `https://github.com/vistula-team-project-73599/vistula-marketplace-rest-integration` |
+| 74169 | Vistula Marketplace | `https://vistula-marketplace-74169.onrender.com` | `https://github.com/vistula-team-project-74169/marketplace-rest-integration` |
 
-Each app reads the partner's base URL from an environment variable (here: `PARTNER_API_URL`), so it isn't hard-coded.
+Each app reads the partner's base URL from an environment variable (here: `PARTNER_API_URL`; in the partner's app: `PARTNER_BASE_URL`), so it isn't hard-coded.
 
 ## 5. Quick check
 

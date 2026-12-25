@@ -5,11 +5,11 @@
 
 | | Link |
 |---|---|
-| **My deployed application** | `https://<my-app>.onrender.com` |
-| **Partner's deployed application** | `https://<partner-app>` |
-| **Partner's GitHub repository** | `https://github.com/vistula-team-project-74169/<partner-repo>` |
-| My repository | `https://github.com/vistula-team-project-73599/<this-repo>` |
-| Shared API contract | [API-CONTRACT.md](API-CONTRACT.md) |
+| **My deployed application** | https://vistula-marketplace-73599.onrender.com |
+| **Partner's deployed application** | https://vistula-marketplace-74169.onrender.com |
+| **Partner's GitHub repository** | https://github.com/vistula-team-project-74169/marketplace-rest-integration |
+| My repository | https://github.com/vistula-team-project-73599/vistula-marketplace-rest-integration |
+| Shared API contract | [API-CONTRACT.md](API-CONTRACT.md) (matches the partner's [docs/API-CONTRACT.md](https://github.com/vistula-team-project-74169/marketplace-rest-integration/blob/main/docs/API-CONTRACT.md)) |
 
 [![Tests](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
 
@@ -39,7 +39,7 @@ flowchart LR
 
     subgraph B["Application B – 74169 (partner)"]
         UIB["Web interface<br/>Our products | External supplier products"]
-        BEB["Partner backend"]
+        BEB["Spring Boot backend"]
         DBB[("Partner's own database")]
         UIB --> BEB
         BEB --> DBB
@@ -77,7 +77,7 @@ In every case, our own products and CRUD keep working.
 
 ## REST API documentation
 
-Base URL: `https://<my-app>.onrender.com` (locally `http://localhost:8080`). All bodies are JSON.
+Base URL: `https://vistula-marketplace-73599.onrender.com` (locally `http://localhost:8080`). All bodies are JSON.
 The file [`api-requests.http`](api-requests.http) has all these requests, ready to run in IntelliJ.
 
 | Method | Path | Purpose | Success |
@@ -226,8 +226,8 @@ The same rules are checked twice: by Bean Validation in the API (clear 400 messa
 Requirements: **Java 21**. Maven is not needed, because the project includes the Maven wrapper.
 
 ```bash
-git clone https://github.com/vistula-team-project-73599/<this-repo>.git
-cd <this-repo>
+git clone https://github.com/vistula-team-project-73599/vistula-marketplace-rest-integration.git
+cd vistula-marketplace-rest-integration
 
 # Windows PowerShell
 .\mvnw.cmd spring-boot:run
@@ -240,7 +240,7 @@ Open http://localhost:8080. Locally the app uses an H2 file database in `./data`
 To show the partner's products locally, set the partner's URL before starting:
 
 ```powershell
-$env:PARTNER_API_URL="https://<partner-app>"; .\mvnw.cmd spring-boot:run
+$env:PARTNER_API_URL="https://vistula-marketplace-74169.onrender.com"; .\mvnw.cmd spring-boot:run
 ```
 
 In IntelliJ: open the folder, then run `MarketplaceApplication`. You can set `PARTNER_API_URL` in *Run → Edit Configurations → Environment variables*.
@@ -278,7 +278,7 @@ The app runs on **Render** (free web service, Docker) with its database on **Sup
    - `DB_PASSWORD` = your database password
    - `PARTNER_API_URL` = the partner's deployed URL
    - `PARTNER_NAME` = e.g. `Sylvain's Shop (74169)`
-3. Deploy, then open `https://<my-app>.onrender.com/api/products`. Flyway creates the table and the demo products on the first start.
+3. Deploy, then open `https://vistula-marketplace-73599.onrender.com/api/products`. Flyway creates the table and the demo products on the first start.
 
 **Reusing an existing Supabase project** (e.g. the one from the A15 quiz app): the `products` table doesn't clash, but Flyway's history table would. Also set `FLYWAY_TABLE=marketplace_flyway_history` and `FLYWAY_BASELINE_ON_MIGRATE=true`.
 
