@@ -1,0 +1,39 @@
+### IntelliJ HTTP Client: open this file and click the green arrows.
+### Change @host to the deployed URL to test production.
+@host = http://localhost:8080
+
+### Identify the application (contract)
+GET {{host}}/api/info
+
+### Our products (contract endpoint the partner calls)
+GET {{host}}/api/products
+
+### Filter by category
+GET {{host}}/api/products?category=Books
+
+### One product
+GET {{host}}/api/products/1
+
+### Create
+POST {{host}}/api/products
+Content-Type: application/json
+
+{"name": "Laptop Stand", "description": "Aluminium, adjustable", "price": 119.00, "category": "Electronics", "stock": 10}
+
+### Update (all fields)
+PUT {{host}}/api/products/1
+Content-Type: application/json
+
+{"name": "USB-C Charger 65W", "description": "Fast charger, now with cable", "price": 124.99, "category": "Electronics", "stock": 30}
+
+### Delete
+DELETE {{host}}/api/products/7
+
+### Validation error -> 400 with fieldErrors
+POST {{host}}/api/products
+Content-Type: application/json
+
+{"name": "", "price": -5, "category": "", "stock": -1}
+
+### External supplier products: our backend calls the partner's GET /api/products
+GET {{host}}/api/external-products

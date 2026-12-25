@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vistula Marketplace 73599</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>Vistula Marketplace</h1>
+      <p class="subtitle">Student 73599 · Damilare Oyefara · partner: 74169 ·
+        <a href="api/info">api/info</a> · <a href="api/products">api/products</a></p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ===================== OUR PRODUCTS (own database) ===================== -->
+    <section class="source-section ours" aria-labelledby="ours-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="ours-heading">Our products</h2>
+          <p class="source-note"><span class="badge badge-ours">Source: our database</span>
+            Created, edited and deleted here, stored in this application's own database.</p>
+        </div>
+        <div class="tools">
+          <label for="category-filter" class="visually-hidden">Filter by category</label>
+          <select id="category-filter"><option value="">All categories</option></select>
+        </div>
+      </div>
+
+      <form id="product-form" class="card form-card" novalidate>
+        <h3 id="form-heading">Add a product</h3>
+        <div class="grid">
+          <div class="field span-2">
+            <label for="name">Name</label>
+            <input id="name" name="name" maxlength="100" required>
+          </div>
+          <div class="field">
+            <label for="category">Category</label>
+            <input id="category" name="category" maxlength="50" list="category-options" required>
+            <datalist id="category-options"></datalist>
+          </div>
+          <div class="field">
+            <label for="price">Price (PLN)</label>
+            <input id="price" name="price" type="number" min="0" step="0.01" required>
+          </div>
+          <div class="field">
+            <label for="stock">Stock</label>
+            <input id="stock" name="stock" type="number" min="0" step="1" value="0" required>
+          </div>
+          <div class="field span-3">
+            <label for="description">Description <span class="optional">(optional)</span></label>
+            <input id="description" name="description" maxlength="500">
+          </div>
+        </div>
+        <p id="form-errors" class="form-errors" role="alert"></p>
+        <div class="form-actions">
+          <button type="submit" id="submit-btn" class="primary">Add product</button>
+          <button type="button" id="cancel-btn" hidden>Cancel</button>
+        </div>
+      </form>
+
+      <p id="ours-status" class="status" role="status"></p>
+      <div id="our-products" class="product-grid"></div>
+    </section>
+
+    <!-- ===================== EXTERNAL SUPPLIER PRODUCTS (partner API) ===================== -->
+    <section class="source-section external" aria-labelledby="external-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="external-heading">External supplier products</h2>
+          <p class="source-note"><span class="badge badge-external">Source: partner REST API</span>
+            Fetched by our backend from <span id="supplier-name">the partner application</span>. Read-only.</p>
+        </div>
+        <div class="tools">
+          <button type="button" id="refresh-external">Refresh</button>
+        </div>
+      </div>
+      <p id="external-status" class="status" role="status">Loading supplier products…</p>
+      <div id="external-products" class="product-grid"></div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    Our backend calls <code>GET {partner}/api/products</code>; the partner calls our <code>GET /api/products</code>.
+    The browser talks only to this application.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
