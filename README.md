@@ -286,15 +286,27 @@ The app runs on **Render** (free web service, Docker) with its database on **Sup
 
 ## Screenshots
 
-Actual screenshots of the deployed application are in [`docs/screenshots`](docs/screenshots).
+Actual screenshots of the deployed application (https://vistula-marketplace-rest-integration.onrender.com).
 
-| | |
-|---|---|
-| Both sections: our products and the partner's products | `docs/screenshots/01-both-sections.png` |
-| Creating a product (local CRUD) | `docs/screenshots/02-create-product.png` |
-| Partner unavailable, local features still working | `docs/screenshots/03-partner-unavailable.png` |
-| `GET /api/products` JSON in the browser | `docs/screenshots/04-api-products-json.png` |
-| The partner's app showing my products as its external products | `docs/screenshots/05-partner-shows-my-products.png` |
+### Both sections: our products and the partner's products
+
+![Our products and external supplier products on one page](docs/screenshots/01-both-sections.png)
+
+### Local CRUD: a new product ("Laptop Stand") added and stored in our database
+
+![Product created](docs/screenshots/02-create-product.png)
+
+### Partner unavailable: a clear message, and our own products still work
+
+![Partner unavailable](docs/screenshots/03-partner-unavailable.png)
+
+### `GET /api/products`: the JSON our partner's backend reads
+
+![API JSON](docs/screenshots/04-api-products-json.png)
+
+### The partner's application showing my products as its external supplier products
+
+![Partner shows my products](docs/screenshots/05-partner-shows-my-products.png)
 
 ## Project structure
 
