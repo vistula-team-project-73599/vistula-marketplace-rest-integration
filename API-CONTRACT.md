@@ -86,7 +86,7 @@ When an app calls its partner's `GET /api/products`:
 
 | Student | Application | API base URL | Repository |
 |---|---|---|---|
-| 73599 | Vistula Marketplace 73599 | `https://vistula-marketplace-73599.onrender.com` | `https://github.com/vistula-team-project-73599/vistula-marketplace-rest-integration` |
+| 73599 | Vistula Marketplace 73599 | `https://vistula-marketplace-rest-integration.onrender.com` | `https://github.com/vistula-team-project-73599/vistula-marketplace-rest-integration` |
 | 74169 | Vistula Marketplace | `https://vistula-marketplace-74169.onrender.com` | `https://github.com/vistula-team-project-74169/marketplace-rest-integration` |
 
 Each app reads the partner's base URL from an environment variable (here: `PARTNER_API_URL`; in the partner's app: `PARTNER_BASE_URL`), so it isn't hard-coded.

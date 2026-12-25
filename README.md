@@ -5,7 +5,7 @@
 
 | | Link |
 |---|---|
-| **My deployed application** | https://vistula-marketplace-73599.onrender.com |
+| **My deployed application** | https://vistula-marketplace-rest-integration.onrender.com |
 | **Partner's deployed application** | https://vistula-marketplace-74169.onrender.com |
 | **Partner's GitHub repository** | https://github.com/vistula-team-project-74169/marketplace-rest-integration |
 | My repository | https://github.com/vistula-team-project-73599/vistula-marketplace-rest-integration |
@@ -77,7 +77,7 @@ In every case, our own products and CRUD keep working.
 
 ## REST API documentation
 
-Base URL: `https://vistula-marketplace-73599.onrender.com` (locally `http://localhost:8080`). All bodies are JSON.
+Base URL: `https://vistula-marketplace-rest-integration.onrender.com` (locally `http://localhost:8080`). All bodies are JSON.
 The file [`api-requests.http`](api-requests.http) has all these requests, ready to run in IntelliJ.
 
 | Method | Path | Purpose | Success |
@@ -278,7 +278,7 @@ The app runs on **Render** (free web service, Docker) with its database on **Sup
    - `DB_PASSWORD` = your database password
    - `PARTNER_API_URL` = the partner's deployed URL
    - `PARTNER_NAME` = e.g. `Sylvain's Shop (74169)`
-3. Deploy, then open `https://vistula-marketplace-73599.onrender.com/api/products`. Flyway creates the table and the demo products on the first start.
+3. Deploy, then open `https://vistula-marketplace-rest-integration.onrender.com/api/products`. Flyway creates the table and the demo products on the first start.
 
 **Reusing an existing Supabase project** (e.g. the one from the A15 quiz app): the `products` table doesn't clash, but Flyway's history table would. Also set `FLYWAY_TABLE=marketplace_flyway_history` and `FLYWAY_BASELINE_ON_MIGRATE=true`.
 
