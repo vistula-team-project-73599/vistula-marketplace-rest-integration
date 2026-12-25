@@ -208,6 +208,16 @@ async function loadExternalProducts() {
   }
 }
 
+// When the user corrects a field, its old error disappears straight away
+fields.forEach((f) =>
+  $(f).addEventListener("input", () => {
+    if ($(f).getAttribute("aria-invalid") !== "true") return;
+    $(f).removeAttribute("aria-invalid");
+    if (!fields.some((other) => $(other).getAttribute("aria-invalid") === "true")) {
+      $("form-errors").textContent = "";
+    }
+  }));
+
 // ---------- Start ----------
 $("cancel-btn").addEventListener("click", resetForm);
 $("category-filter").addEventListener("change", loadOurProducts);
