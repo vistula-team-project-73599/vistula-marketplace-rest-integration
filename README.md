@@ -6,7 +6,7 @@
 | | Link |
 |---|---|
 | **My deployed application** | https://vistula-marketplace-rest-integration.onrender.com |
-| **Partner's deployed application** | https://vistula-marketplace-74169.onrender.com |
+| **Partner's deployed application** | https://marketplace-rest-integration.onrender.com |
 | **Partner's GitHub repository** | https://github.com/vistula-team-project-74169/marketplace-rest-integration |
 | My repository | https://github.com/vistula-team-project-73599/vistula-marketplace-rest-integration |
 | Shared API contract | [API-CONTRACT.md](API-CONTRACT.md) (matches the partner's [docs/API-CONTRACT.md](https://github.com/vistula-team-project-74169/marketplace-rest-integration/blob/main/docs/API-CONTRACT.md)) |
@@ -240,7 +240,7 @@ Open http://localhost:8080. Locally the app uses an H2 file database in `./data`
 To show the partner's products locally, set the partner's URL before starting:
 
 ```powershell
-$env:PARTNER_API_URL="https://vistula-marketplace-74169.onrender.com"; .\mvnw.cmd spring-boot:run
+$env:PARTNER_API_URL="https://marketplace-rest-integration.onrender.com"; .\mvnw.cmd spring-boot:run
 ```
 
 In IntelliJ: open the folder, then run `MarketplaceApplication`. You can set `PARTNER_API_URL` in *Run → Edit Configurations → Environment variables*.
