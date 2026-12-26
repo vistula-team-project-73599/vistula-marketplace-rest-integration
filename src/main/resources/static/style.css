@@ -62,7 +62,8 @@ button:disabled { opacity: .6; cursor: progress; }
 .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .85rem; }
 .product { display: flex; flex-direction: column; gap: .35rem; border-left: 4px solid var(--ours); }
 .product.is-external { border-left-color: var(--ext); }
-.product-top { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.product-top { display: flex; justify-content: space-between; align-items: center; gap: .35rem .5rem; flex-wrap: wrap; }
+.product-top .badge { white-space: nowrap; }
 .category { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .product-name { margin: 0; font-size: 1.05rem; }
 .product-desc { margin: 0; color: var(--muted); font-size: .9rem; }
